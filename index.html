@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guess the Song</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="screen-container">
+
+    <!-- PIN SETUP -->
+    <section id="pin-setup" class="screen hidden">
+      <h1>🎵 Guess the Song</h1>
+      <p>Create a 4-digit PIN so this device remembers you.</p>
+      <input id="setup-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      <button id="setup-pin-btn">Create PIN</button>
+    </section>
+
+    <!-- PIN LOGIN -->
+    <section id="pin-login" class="screen hidden">
+      <h1>🎵 Guess the Song</h1>
+      <p>Enter your PIN to continue.</p>
+      <input id="login-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      <button id="login-pin-btn">Unlock</button>
+      <p id="login-error" class="error hidden">Wrong PIN. Try again.</p>
+      <button id="forget-btn" class="link-btn">Forget this device</button>
+    </section>
+
+    <!-- HOME -->
+    <section id="home" class="screen hidden">
+      <h1>🎵 Guess the Song</h1>
+      <p id="home-sub">5 songs. 5 difficulty levels. One try each. New puzzle every day at midnight ET.</p>
+      <button id="play-btn">Play Today's Game</button>
+      <div id="already-played" class="hidden">
+        <p>You've already played today's game.</p>
+        <div id="result-grid"></div>
+        <p>Come back after midnight ET for a new one.</p>
+      </div>
+      <button id="logout-btn" class="link-btn">Log out</button>
+    </section>
+
+    <!-- GAME -->
+    <section id="game" class="screen hidden">
+      <div class="level-row" id="level-row"></div>
+      <h2 id="level-title">Level 1</h2>
+      <div id="embed-wrap"></div>
+      <form id="guess-form">
+        <input id="guess-input" type="text" placeholder="Type the song title..." autocomplete="off">
+        <button type="submit">Guess</button>
+      </form>
+      <p id="feedback" class="feedback hidden"></p>
+      <button id="next-btn" class="hidden">Next Level</button>
+    </section>
+
+    <!-- END -->
+    <section id="end" class="screen hidden">
+      <h1 id="end-title"></h1>
+      <div id="result-grid-final"></div>
+      <p id="end-sub"></p>
+      <button id="home-btn">Back Home</button>
+    </section>
+
+  </div>
+
+  <script src="songs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
